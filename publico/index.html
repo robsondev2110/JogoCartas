@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Salão de cartas</title>
+<meta name="claude:search" content="Jogos de cartas online com visual de mesa de cassino: buraco (canastra), pife (cacheta), truco paulista e bisca. Cria salas com código, joga sozinho contra bots de três níveis, um contra um, em duplas ou com a mesa cheia, de 2 a 8 pessoas. Tem relógio por jogada, dicas, reações, tema claro e escuro e cartas clássicas. Parecido com apps de buraco e truco online.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#2a0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salão de cartas">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="n0" viewBox="0 0 24 24"><path d="M12 22C5 16 1.6 12.300 1.600 7.900A5.500 5.500 0 0 1 12 5.200a5.500 5.500 0 0 1 10.400 2.700C22.400 12.300 19 16 12 22z"/></symbol>
+  <symbol id="n1" viewBox="0 0 24 24"><path d="M12 1C14.300 5 17 8.600 20.500 12 17 15.400 14.300 19 12 23 9.700 19 7 15.400 3.500 12 7 8.600 9.700 5 12 1z"/></symbol>
+  <symbol id="n2" viewBox="0 0 24 24"><path d="M12 1.200C14.800 5.900 22.200 9.300 22.200 14.300a4.900 4.900 0 0 1-8.700 3.100c.2 2.200 1 3.900 2.500 5.300H8c1.500-1.400 2.300-3.100 2.500-5.300a4.900 4.900 0 0 1-8.700-3.100C1.800 9.300 9.200 5.900 12 1.200z"/></symbol>
+  <symbol id="n3" viewBox="0 0 24 24"><path d="M12 1.500a5 5 0 0 1 4.300 7.600 5 5 0 1 1-2.900 8.500c.2 2.100 1 3.800 2.500 5.100H8.100c1.500-1.300 2.300-3 2.500-5.100a5 5 0 1 1-2.900-8.500A5 5 0 0 1 12 1.500z"/></symbol>
+</svg>
+
+<main id="salao">
+  <header class="letreiro">
+    <div class="lamp"><h1>Salão de cartas</h1></div>
+    <div class="leque" id="leque" aria-hidden="true"></div>
+  </header>
+
+  <div class="coluna" id="cInicio">
+    <section class="painel">
+      <div class="eu">
+        <button id="avatarBt" class="ficha" aria-label="Trocar de avatar"></button>
+        <label for="nome">Seu nome<input id="nome" maxlength="14" autocomplete="off" placeholder="Como quer aparecer?"></label>
+      </div>
+      <div id="avatares" class="avatares" hidden></div>
+      <form id="codF" class="cod"><label for="cod">Entrar numa sala</label><div><input id="cod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código"><button class="bt ouro">Entrar</button></div></form>
+      <p id="estado" class="estado" role="status"></p>
+      <div id="salas"></div>
+      <div class="par"><button id="regrasL" class="bt linha">Como se joga</button><button id="ajustesL" class="bt linha">Aparência e som</button></div>
+    </section>
+  </div>
+  <div class="coluna" id="cJogo">
+    <section class="painel" id="monta"></section>
+  </div>
+  <div class="coluna larga" id="cSala" hidden>
+    <section class="painel" id="sala"></section>
+  </div>
+</main>
+
+<main id="jogo" hidden>
+  <header id="topo">
+    <button id="menuBt" class="ic" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div id="placar"></div>
+    <button id="falaBt" class="ic" aria-label="Conversar e reagir"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.500h8M8 12.500h5"/></svg><i id="naoLidas" hidden></i></button>
+  </header>
+  <div id="tampo">
+    <div id="feltro" aria-hidden="true"></div>
+    <div id="zonas"></div>
+    <div id="gente"></div>
+    <div id="cartas"></div>
+    <div id="marcas"></div>
+    <div id="efeitos"></div>
+    <canvas id="confete"></canvas>
+    <p id="rede" role="status" hidden></p>
+  </div>
+  <footer id="rodape">
+    <div id="tempo" hidden><i></i></div>
+    <p id="aviso" role="status"></p>
+    <div id="acoes"></div>
+  </footer>
+</main>
+
+<div id="veu" hidden></div>
+<div id="folha" role="dialog" aria-modal="true" aria-labelledby="folhaT" hidden><header><h2 id="folhaT"></h2><button id="folhaX" class="ic" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="folhaC"></div></div>
+<div id="toast" role="alert"></div>
+
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="sala.js"></script>
+<script src="hospede.js"></script>
+<script src="cards.js"></script>
+<script src="textos.js"></script>
+<script src="rede.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

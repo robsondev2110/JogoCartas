@@ -1,0 +1,10 @@
+{
+  "name": "salao-de-cartas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buraco, pife, truco e bisca online, com salas, bots e reconexão",
+  "main": "servidor.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node servidor.js", "test": "node teste/regras.js && node teste/carga.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}
